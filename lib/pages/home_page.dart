@@ -85,9 +85,16 @@ class _HomePageState extends State<HomePage> {
           Map _data = jsonDecode(_snapshot.data.toString());
 
           num _usdPrice = _data["market_data"]["current_price"]["usd"];
+          num _change24h = _data["market_data"]["price_change_percentage_24h"];
 
-          return Text(
-            _usdPrice.toString(),
+          return Column(
+            mainAxisAlignment: .spaceBetween,
+            mainAxisSize: .max,
+            crossAxisAlignment: .center,
+            children: [
+              _currentPriceWidget(_usdPrice),
+              _percentageChangeWidget(_change24h),
+            ],
           );
 
         } else {
@@ -98,6 +105,29 @@ class _HomePageState extends State<HomePage> {
           );
         }
       },
+    );
+  }
+
+  Widget _currentPriceWidget(num _rate) {
+    return Text(
+      "${_rate.toStringAsFixed(2)} USD",
+      style: const TextStyle(
+        color: Colors.white,
+        fontSize: 30,
+        fontWeight: .w400
+      ),
+    );
+  }
+
+  Widget _percentageChangeWidget(num _change) {
+    return Text(
+        "${_change.toString()} %",
+      style: const TextStyle(
+        color: Colors.white,
+        fontSize: 15,
+        fontWeight: .w300
+      ),
+
     );
   }
 }
